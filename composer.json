@@ -1,0 +1,44 @@
+{
+  "name": "guillaumetissier/reed-solomon",
+  "description": "A PHP library for Reed-Solomon error correction codes over binary Galois fields GF(2^n)",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["reed-solomon", "error-correction", "ecc", "galois", "finite-fields", "qr-code"],
+  "authors": [
+    {
+      "name": "Guillaume Tissier",
+      "email": "guillaume.tissier@yahoo.com"
+    }
+  ],
+  "require": {
+    "php": "^8.1",
+    "guillaumetissier/galois-fields": "^1.3.10"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.0",
+    "phpstan/phpstan": "^1.10",
+    "squizlabs/php_codesniffer": "^3.7"
+  },
+  "autoload": {
+    "psr-4": {
+      "Guillaumetissier\\ReedSolomon\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Guillaumetissier\\ReedSolomon\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "vendor/bin/phpunit tests",
+    "stan": "phpstan analyse src tests --level=max",
+    "cs-check": "phpcs src tests --standard=PSR12",
+    "cs-fix": "phpcbf src tests --standard=PSR12"
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
